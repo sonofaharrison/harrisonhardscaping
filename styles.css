@@ -172,10 +172,11 @@ html[data-view="mobile"] body {
   color: var(--text-main);
   font-size: 0.9rem;
   font-weight: 500;
-  padding: 0.5rem 0.85rem;
+  padding: 0.5rem 0.8rem;
   border-radius: 6px;
   border-bottom: 2px solid transparent;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -805,7 +806,7 @@ h4 {
 .site-footer {
   background: var(--bg-alt);
   border-top: 2px solid var(--slate-blue);
-  padding: 2.5rem 1.25rem;
+  padding: 2rem 1.25rem;
   margin-top: auto;
 }
 
@@ -814,23 +815,65 @@ h4 {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: center;
   text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.footer-copy,
+.footer-contact {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.footer-nexus-link {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-nexus-link:hover {
+  text-decoration: underline;
+}
+
+.footer-phone {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.footer-phone:hover {
+  color: var(--gold);
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 0.7rem 1.15rem;
   list-style: none;
 }
 
 .footer-links a {
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -838,9 +881,25 @@ h4 {
   color: var(--gold);
 }
 
-.footer-copy {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+/* Compact, Transparent D&B Small Business Badge Frame (Crops 300x150 Iframe Dead Space) */
+.footer-dnb-badge {
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  line-height: 0;
+  background: transparent;
+}
+
+.footer-dnb-badge iframe {
+  border: 0 !important;
+  background: transparent !important;
+  width: 300px !important;
+  height: 150px !important;
+  transform: scale(0.62);
+  transform-origin: top left;
+  display: block;
 }
 
 /* --- RESPONSIVE BREAKPOINTS (Disabled when data-view="mobile" is active) --- */
@@ -870,52 +929,44 @@ h4 {
   html:not([data-view="mobile"]) .footer-inner {
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
     text-align: left;
+    gap: 2rem;
   }
-   html:not([data-view="mobile"]) .footer-verification {
+
+  html:not([data-view="mobile"]) .footer-right {
     flex-direction: row;
-    justify-content: space-between;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.5rem;
   }
-   .footer-verification {
-  max-width: 1240px;
-  margin: 1.5rem auto 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.65rem;
-}
 
-.footer-verification-label {
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.dnb-badge-frame {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.45rem 0.75rem;
-  background: #ffffff;
-  border: 1px solid var(--border-slate);
-  border-radius: 6px;
-  line-height: 0;
-}
+  html:not([data-view="mobile"]) .footer-links {
+    justify-content: flex-end;
+  }
 }
 
 @media screen and (min-width: 1140px) {
   html:not([data-view="mobile"]) .brands-grid-4 {
     grid-template-columns: repeat(4, 1fr);
   }
+
+  html:not([data-view="mobile"]) .footer-links {
+    flex-wrap: nowrap;
+  }
 }
 
-@media screen and (max-width: 859px) {
+/* --- COLLAPSIBLE MOBILE HEADER (Real Mobile/Tablet Viewports & data-view="mobile") --- */
+@media screen and (max-width: 1080px) {
   .mobile-menu-btn {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-header nav {
+    order: 3;
+    width: 100%;
   }
 
   .nav-links {
@@ -923,11 +974,127 @@ h4 {
     width: 100%;
     flex-direction: column;
     align-items: stretch;
+    gap: 0.25rem;
     padding-top: 0.75rem;
+    margin-top: 0.25rem;
     border-top: 1px solid var(--border-silver);
   }
 
   .nav-links.nav-open {
     display: flex;
   }
+
+  .nav-links a {
+    display: block;
+    padding: 0.6rem 0.85rem;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .header-inner {
+    padding: 0.65rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .brand-identity {
+    gap: 0.7rem;
+  }
+
+  .brand-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-name {
+    font-size: 1.02rem;
+    line-height: 1.2;
+  }
+
+  .brand-subtag {
+    font-size: 0.68rem;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .control-btn,
+  .mobile-menu-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Mirror Mobile Header & Drawer Behavior in data-view="mobile" Simulator */
+html[data-view="mobile"] .header-inner {
+  padding: 0.65rem 1rem;
+  gap: 0.75rem;
+}
+
+html[data-view="mobile"] .brand-identity {
+  gap: 0.7rem;
+}
+
+html[data-view="mobile"] .brand-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+html[data-view="mobile"] .brand-name {
+  font-size: 1.02rem;
+  line-height: 1.2;
+}
+
+html[data-view="mobile"] .brand-subtag {
+  font-size: 0.68rem;
+}
+
+html[data-view="mobile"] .header-controls {
+  width: 100%;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+html[data-view="mobile"] .control-btn,
+html[data-view="mobile"] .mobile-menu-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.75rem;
+}
+
+html[data-view="mobile"] .mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+html[data-view="mobile"] .site-header nav {
+  order: 3;
+  width: 100%;
+}
+
+html[data-view="mobile"] .nav-links {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-silver);
+}
+
+html[data-view="mobile"] .nav-links.nav-open {
+  display: flex;
+}
+
+html[data-view="mobile"] .nav-links a {
+  display: block;
+  padding: 0.6rem 0.85rem;
 }
